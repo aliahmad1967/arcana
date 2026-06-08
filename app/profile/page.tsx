@@ -8,15 +8,15 @@ export default function Profile() {
     title: "Keeper of the Codices",
     level: 47,
     membership: "Grand Conclave",
-    avatar: "/images/hero-back/premium/portrait-man-holding-candlelight-looking-it.jpg",
+    avatar: "/images/hero-back/ezgif-frame-011.png",
   });
 
   return (
     <div className="min-h-screen py-12 px-[7%] text-[#e5d1b0]">
       <div className="max-w-5xl mx-auto grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <aside className="lg:col-span-1 glass-card arcane-border p-6 rounded-xl flex flex-col items-center text-center relative">
+          <aside className="lg:col-span-1 glass-card arcane-border p-6 rounded-xl flex flex-col items-center text-center relative">
           <div className="relative">
-            <img src={mage.avatar} alt="avatar" className="h-32 w-32 rounded-full object-cover mb-4 ring-2 ring-[rgba(110,58,255,0.12)]" />
+            <img src={mage.avatar} alt="avatar" className="h-32 w-32 rounded-full object-cover mb-4 ring-2 ring-[rgba(212,175,55,0.12)]" />
             <div className="absolute -right-2 -top-2 arcane-badge">Lv. {mage.level}</div>
           </div>
           <div className="text-lg font-semibold mt-2">{mage.name}</div>
@@ -24,8 +24,8 @@ export default function Profile() {
           <div className="mt-3 px-3 py-1 text-xs arcane-badge">{mage.membership}</div>
 
           <div className="mt-6 w-full flex flex-col gap-3">
-            <button className="px-4 py-2 arcane-badge rounded-md">Continue Learning</button>
-            <button className="px-4 py-2 border border-[#222] rounded-md">Explore Magic</button>
+            <button className="btn-primary">Continue Learning</button>
+            <button className="btn-primary border border-transparent">Explore Magic</button>
             <button className="px-4 py-2 text-[#c94f4f] border border-transparent rounded-md">Logout</button>
           </div>
         </aside>
@@ -64,7 +64,7 @@ export default function Profile() {
             <h4 className="arcane-title">Activity Timeline</h4>
             <div className="mt-4 space-y-4">
               <div className="flex items-start gap-4">
-                <div className="w-2 h-2 rounded-full bg-[#6e3aff] mt-2" />
+                <div className="w-2 h-2 rounded-full bg-gold-muted mt-2" />
                 <div>
                   <div className="text-sm text-[#e5d1b0]">Unlocked: "Sigil of Quietus"</div>
                   <div className="text-xs arcane-sub">2 hours ago</div>
@@ -72,7 +72,7 @@ export default function Profile() {
               </div>
 
               <div className="flex items-start gap-4">
-                <div className="w-2 h-2 rounded-full bg-[#4ba3ff] mt-2" />
+                <div className="w-2 h-2 rounded-full bg-gold-light mt-2" />
                 <div>
                   <div className="text-sm text-[#e5d1b0]">Completed Study: Celestial Harmonies</div>
                   <div className="text-xs arcane-sub">3 days ago</div>

@@ -43,8 +43,8 @@ export function LegacyExperience() {
   return (
     <section ref={ref} className="py-24 px-[7%] relative overflow-hidden">
       <div className="max-w-6xl mx-auto grid grid-cols-1 gap-12 lg:grid-cols-2 items-center">
-        <div className={`rounded-xl overflow-hidden relative reveal ${inView ? "in" : ""}`}>
-          <div className="h-[520px] w-full bg-[linear-gradient(180deg,#070709, #13131a)] relative">
+        <div className={`rounded-xl overflow-hidden relative reveal ${inView ? "in" : ""} group`}>
+          <div className="h-[520px] w-full bg-[linear-gradient(180deg,#070709, #13131a)] relative transition-transform duration-700 group-hover:scale-105">
             <img
               src="/images/hero-back/premium/digital-art-cosmic-star-illustration.jpg"
               alt="Cinematic legacy visual"
@@ -57,22 +57,22 @@ export function LegacyExperience() {
         </div>
 
         <div className={`space-y-6 reveal ${inView ? "in" : ""}`}>
-          <h2 className="text-3xl font-semibold arcane-title">The Legacy of Magic</h2>
+          <h2 className="text-3xl font-semibold arcane-title">The Legacy of Magic — Vaulted Traditions</h2>
           <p className="arcane-sub">
-            Ancient knowledge preserved through generations. Where forgotten legends awaken and power
-            reveals itself.
+            Ancient knowledge and guarded rituals preserved through time. Explore storied traditions,
+            legendary artifacts, and practices that shape the world.
           </p>
 
           <div className="flex gap-6">
-            <div className="arcane-glass p-6 arcane-border">
+            <div className="arcane-glass p-6 arcane-border hover:scale-105 transition-transform duration-300">
               <div className="text-3xl text-[#e5d1b0] font-semibold">{count.clients.toLocaleString()}+</div>
               <div className="text-sm arcane-sub">Ancient Spells</div>
             </div>
-            <div className="arcane-glass p-6 arcane-border">
+            <div className="arcane-glass p-6 arcane-border hover:scale-105 transition-transform duration-300">
               <div className="text-3xl text-[#e5d1b0] font-semibold">{count.pieces}+</div>
               <div className="text-sm arcane-sub">Arcane Tomes</div>
             </div>
-            <div className="arcane-glass p-6 arcane-border">
+            <div className="arcane-glass p-6 arcane-border hover:scale-105 transition-transform duration-300">
               <div className="text-3xl text-[#e5d1b0] font-semibold">{count.years}+</div>
               <div className="text-sm arcane-sub">Magical Traditions</div>
             </div>
@@ -80,10 +80,11 @@ export function LegacyExperience() {
 
           <p className="text-sm text-[#c9bfa3]">Every spell tells a story. Every symbol unlocks a mystery.</p>
 
-          <div className="mt-4">
-            <a href="/profile" className="px-6 py-3 rounded-md arcane-badge">
+          <div className="mt-4 flex gap-3">
+            <a href="/profile" className="btn-primary inline-block">
               Begin Your Journey
             </a>
+            <a href="/services" className="inline-block text-sm small-meta hover:underline">Explore Offerings</a>
           </div>
         </div>
       </div>

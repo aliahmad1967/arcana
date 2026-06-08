@@ -45,6 +45,20 @@ const products = [
     rarity: "Ascendant",
     img: "/images/hero-back/premium/cartoon-dragon-character.jpg",
   },
+  {
+    id: "archives",
+    title: "Mystic Archives",
+    desc: "Hidden repositories of lost spells and eldritch blueprints.",
+    rarity: "Vaulted",
+    img: "/images/hero-back/ezgif-frame-020.png",
+  },
+  {
+    id: "forgers",
+    title: "Sigil Forgers",
+    desc: "Master craftsmen who bind power into artifacts and charms.",
+    rarity: "Artisan",
+    img: "/images/hero-back/ezgif-frame-021.png",
+  },
 ];
 
 export function FeaturedGoldCollections() {
@@ -84,33 +98,37 @@ export function FeaturedGoldCollections() {
 
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="mb-8 max-w-2xl">
-          <h2 id="arcane-arts-title" className="text-3xl font-semibold arcane-title">Featured Arcane Arts</h2>
+          <h2 id="arcane-arts-title" className="text-3xl font-semibold arcane-title">Featured Arcane Arts — Secrets Revealed</h2>
           <p className="mt-3 arcane-sub max-w-xl">
-            Cinematic presentations of the world's most powerful disciplines — immersive cards, subtle
-            energy effects, and rare rituals.
+            A curated selection of disciplines and relics. Presented with cinematic framing and
+            refined detail for collectors and scholars of the arcane.
           </p>
+          <div className="mt-4 h-px w-24 bg-gradient-to-r from-transparent via-[rgba(212,175,55,0.6)] to-transparent rounded" />
         </div>
 
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {products.map((p, idx) => (
             <article
               key={p.id}
-              className={`arcane-glass arcane-border arcane-glow-hover reveal rounded-2xl overflow-hidden p-4 transition-transform duration-500 hover:scale-[1.02]`}
+              className={`group arcane-glass arcane-border arcane-glow-hover reveal rounded-2xl overflow-hidden p-0 transition-all duration-500 hover:translate-y-[-6px] hover:shadow-2xl`}
               style={{ transitionDelay: `${idx * 80}ms` }}
             >
-              <div className="relative h-64 w-full overflow-hidden rounded-lg bg-[rgba(11,11,11,0.6)]">
-                <img src={p.img} alt={p.title} className="h-full w-full object-cover opacity-95" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+              <div className="relative h-64 w-full overflow-hidden rounded-t-2xl bg-[rgba(11,11,11,0.6)]">
+                <img src={p.img} alt={p.title} className="h-full w-full object-cover transform transition-transform duration-700 group-hover:scale-105" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
                 <div className="absolute right-3 top-3 arcane-badge">{p.rarity}</div>
+                <div className="absolute left-0 bottom-0 w-full p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <div className="flex items-center justify-between">
+                    <div className="text-sm font-semibold text-[#f9edd6] drop-shadow-md">{p.title}</div>
+                    <button className="btn-primary text-sm">Discover</button>
+                  </div>
+                </div>
               </div>
 
-              <div className="mt-4 flex items-start justify-between">
+              <div className="p-4">
                 <div className="pr-4">
                   <h3 className="text-lg font-semibold text-[#e5d1b0]">{p.title}</h3>
                   <p className="text-sm small-meta mt-1">{p.desc}</p>
-                </div>
-                <div className="text-right">
-                  <button className="px-3 py-2 rounded-md bg-[#111] border border-transparent text-sm arcane-sub hover:opacity-90">Discover</button>
                 </div>
               </div>
             </article>

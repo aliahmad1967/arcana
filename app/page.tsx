@@ -147,6 +147,7 @@ function MagicWandIcon() {
 import { FeaturedGoldCollections } from "@/components/FeaturedGoldCollections";
 import { HeroScrollSection } from "@/components/HeroScrollSection";
 import { LegacyExperience } from "@/components/LegacyExperience";
+import PremiumCards from "@/components/PremiumCards";
 
 const navLinks = ["HOME", "ABOUT", "SERVICES", "CONTACT"];
 
@@ -238,6 +239,7 @@ export default function Home() {
           {/* New premium sections directly below the hero */}
           <FeaturedGoldCollections />
           <LegacyExperience />
+          <PremiumCards />
     </div>
   );
 }
