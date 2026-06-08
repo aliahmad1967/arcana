@@ -1,26 +1,96 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #000000;
+  --foreground: #e5d1b0;
+  --gold: #d4af37;
+  --gold-light: #e5d1b0;
+  --gold-dark: #b8942e;
+  --gold-muted: #c5a059;
+  /* Arcane theme colors */
+  --magic-gold: #D4AF37;
+  --mystic-glow: #FFD56A;
+  --arcane-purple: #6E3AFF;
+  --ethereal-blue: #4BA3FF;
+  --arcane-bg: #070709;
+  --arcane-bg-secondary: #13131A;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-serif: var(--font-cinzel);
 }
 
 body {
-  background: var(--background);
+  background: radial-gradient(1200px 600px at 10% 10%, rgba(74,163,255,0.02), transparent 8%),
+    linear-gradient(180deg, var(--arcane-bg) 0%, var(--arcane-bg-secondary) 100%);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-cinzel), "Times New Roman", serif;
 }
+
+.gold-gradient-btn {
+  background: linear-gradient(180deg, #d9b96a 0%, #c5a059 50%, #b8942e 100%);
+  color: #1a1208;
+}
+
+.gold-gradient-btn:hover {
+  background: linear-gradient(180deg, #e5c87a 0%, #d4af37 50%, #c5a059 100%);
+}
+
+.icon-glow {
+  filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.45))
+    drop-shadow(0 0 24px rgba(212, 175, 55, 0.2));
+}
+
+/* Luxury section utilities */
+.lux-bg {
+  background: linear-gradient(180deg, #0b0b0b 0%, #0b0b0b 60%, #0f0f0f 100%);
+}
+.lux-section {
+  background-color: #0b0b0b;
+  color: var(--foreground);
+}
+.glass-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(212,175,55,0.08);
+  backdrop-filter: blur(6px) saturate(120%);
+}
+.gold-border {
+  box-shadow: 0 0 18px rgba(212,175,55,0.06) inset;
+  border: 1px solid rgba(212,175,55,0.12);
+}
+.gold-glow-hover:hover {
+  box-shadow: 0 6px 40px -10px rgba(255,213,106,0.25), 0 0 80px rgba(212,175,55,0.06);
+}
+.lux-title { color: #D4AF37; }
+.lux-sub { color: #c5a059; }
+
+/* Arcane utilities */
+.arcane-title { color: var(--magic-gold); }
+.arcane-sub { color: var(--mystic-glow); }
+.arcane-glass { background: rgba(255,255,255,0.02); border: 1px solid rgba(212,175,55,0.06); backdrop-filter: blur(8px) saturate(120%); }
+.arcane-border { box-shadow: 0 0 28px rgba(110,58,255,0.06) inset; border: 1px solid rgba(110,58,255,0.06); }
+.arcane-glow-hover:hover { box-shadow: 0 12px 80px -18px rgba(110,58,255,0.18), 0 0 120px rgba(74,163,255,0.04); }
+.arcane-badge { background: linear-gradient(90deg,var(--arcane-purple),var(--ethereal-blue)); color: #09060a; padding: 4px 8px; border-radius: 999px; font-weight:600; font-size:12px; }
+
+/* Particle / rune background */
+.arcane-particles { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.arcane-particles .p { position: absolute; width: 6px; height: 6px; background: radial-gradient(circle, rgba(255,213,106,0.95) 0%, rgba(212,175,55,0.4) 40%, transparent 70%); border-radius: 50%; opacity: 0.9; filter: blur(2px); }
+
+@keyframes floaty {
+  0% { transform: translateY(0) translateX(0) scale(1); opacity: 0.85; }
+  50% { transform: translateY(-18px) translateX(6px) scale(1.15); opacity: 1; }
+  100% { transform: translateY(0) translateX(0) scale(1); opacity: 0.85; }
+}
+
+.rune { position: absolute; font-family: serif; color: rgba(110,58,255,0.9); text-shadow: 0 0 18px rgba(110,58,255,0.12), 0 0 36px rgba(74,163,255,0.04); transform-origin: center; }
+
+.glow-border-arcane { box-shadow: 0 6px 40px -18px rgba(212,175,55,0.06), 0 0 80px rgba(110,58,255,0.06); border: 1px solid rgba(110,58,255,0.06); }
+
+/* small helpers */
+.small-meta { font-size: 12px; color: rgba(229,209,176,0.9); }
+
+/* Smooth reveal */
+.reveal { opacity: 0; transform: translateY(12px); transition: all 600ms cubic-bezier(.2,.9,.2,1); }
+.reveal.in { opacity: 1; transform: translateY(0); }
